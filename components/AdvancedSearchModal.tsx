@@ -267,6 +267,8 @@ export default function AdvancedSearchModal({
                               <strong>{attr.trait}:</strong> {attr.value}
                             </span>
                             <button
+                              type="button"
+                              aria-label={`Remove ${attr.trait} attribute`}
                               onClick={() => handleRemoveAttribute(index)}
                               className="text-red-500 hover:text-red-700"
                             >
