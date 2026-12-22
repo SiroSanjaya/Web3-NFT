@@ -33,8 +33,6 @@ import ChatIntegration from '@/components/ChatIntegration'
 import { NFTMarketplaceABI } from '@/utils/contracts'
 import { parseEther } from 'viem'
 // Local deployment fallback for localhost network
-// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// @ts-ignore - JSON import is allowed via tsconfig resolveJsonModule
 import deploymentLocal from '../../../deployment-localhost.json'
 
 interface NFTDetail {
