@@ -15,17 +15,17 @@ async function main() {
   const RewardToken = await ethers.getContractFactory("RewardToken");
   const rewardToken = await RewardToken.deploy();
   await rewardToken.deployed();
-  console.log("✅ RewardToken deployed to:", rewardToken.address);
+  console.log("✅ RewardToken deployed to:", rewardTokenAddress);
 
   const NFTMarketplace = await ethers.getContractFactory("NFTMarketplace");
   const nftMarketplace = await NFTMarketplace.deploy();
   await nftMarketplace.deployed();
-  console.log("✅ NFTMarketplace deployed to:", nftMarketplace.address);
+  console.log("✅ NFTMarketplace deployed to:", nftMarketplaceAddress);
 
   const NFTStaking = await ethers.getContractFactory("NFTStaking");
   const nftStaking = await NFTStaking.deploy(nftMarketplace.address, rewardToken.address);
   await nftStaking.deployed();
-  console.log("✅ NFTStaking deployed to:", nftStaking.address);
+  console.log("✅ NFTStaking deployed to:", nftStakingAddress);
 
   // Transfer reward tokens to staking contract
   const transferAmount = ethers.utils.parseEther("100000");
@@ -36,7 +36,7 @@ async function main() {
   console.log("\n🎨 Testing NFT Minting...");
   
   const listingPrice = await nftMarketplace.listingPrice();
-  const mintPrice = ethers.utils.parseEther("0.1");
+  const mintPrice = ethers.parseEther("0.1");
   
   const mintTx = await nftMarketplace.connect(user1).createNFT(
     "ipfs://QmTest123",
@@ -80,7 +80,7 @@ async function main() {
 
   // Test reward calculation
   const rewards = await nftStaking.calculateRewards(1);
-  console.log("✅ Calculated rewards:", ethers.utils.formatEther(rewards));
+  console.log("✅ Calculated rewards:", ethers.formatEther(rewards));
 
   console.log("\n🎉 All tests passed successfully!");
   console.log("\n📊 Contract Addresses:");
