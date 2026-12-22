@@ -1,5 +1,6 @@
 'use client'
 
+import type { ReactNode } from 'react'
 import { WagmiConfig, createConfig, configureChains } from 'wagmi'
 import { polygon } from 'wagmi/chains'
 import { publicProvider } from 'wagmi/providers/public'
@@ -62,10 +63,10 @@ const config = createConfig({
   webSocketPublicClient,
 })
 
-export function Providers({ children }: { children: any }) {
+export function Providers({ children }: { children: ReactNode }) {
   return (
     <WagmiConfig config={config}>
-      <RainbowKitProvider chains={chains} children={children} />
+      <RainbowKitProvider chains={chains}>{children}</RainbowKitProvider>
     </WagmiConfig>
   )
 }
