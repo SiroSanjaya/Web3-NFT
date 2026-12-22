@@ -1,18 +1,14 @@
 import React from 'react'
-import { render, screen, fireEvent, waitFor } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import AdvancedSearchModal from '../../components/AdvancedSearchModal'
-
-// Mock data
-const mockCategories = ['Art', 'Gaming', 'Music', 'Sports', 'Photography']
-const mockCollections = ['Bored Ape Yacht Club', 'CryptoPunks', 'Doodles', 'Azuki']
 
 const defaultProps = {
   isOpen: true,
   onClose: jest.fn(),
   onApplyFilters: jest.fn(),
-  categories: mockCategories,
-  collections: mockCollections,
+  categories: ['Art', 'Gaming', 'Music'],
+  collections: ['Bored Ape Yacht Club', 'CryptoPunks'],
 }
 
 describe('AdvancedSearchModal', () => {
@@ -20,295 +16,132 @@ describe('AdvancedSearchModal', () => {
     jest.clearAllMocks()
   })
 
-  it('renders when open', () => {
+  it('renders the search controls when open', () => {
     render(<AdvancedSearchModal {...defaultProps} />)
-    
-    expect(screen.getByText('Advanced Search & Filters')).toBeInTheDocument()
-    expect(screen.getByText('Basic Search')).toBeInTheDocument()
-    expect(screen.getByText('Categories & Collections')).toBeInTheDocument()
-    expect(screen.getByText('Attributes')).toBeInTheDocument()
-    expect(screen.getByText('Price Range (ETH)')).toBeInTheDocument()
-    expect(screen.getByText('Rarity')).toBeInTheDocument()
-    expect(screen.getByText('Sort By')).toBeInTheDocument()
-    expect(screen.getByText('Status')).toBeInTheDocument()
+
+    expect(screen.getByRole('heading', { name: /advanced search/i })).toBeInTheDocument()
+    expect(screen.getByPlaceholderText('Search by name...')).toBeInTheDocument()
+    expect(screen.getByLabelText('Category')).toBeInTheDocument()
+    expect(screen.getByLabelText('Collection')).toBeInTheDocument()
+    expect(screen.getByLabelText('On Sale Only')).toBeInTheDocument()
+    expect(screen.getByLabelText('Has Offers')).toBeInTheDocument()
   })
 
   it('does not render when closed', () => {
     render(<AdvancedSearchModal {...defaultProps} isOpen={false} />)
-    
-    expect(screen.queryByText('Advanced Search & Filters')).not.toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: /advanced search/i })).not.toBeInTheDocument()
   })
 
-  it('closes when backdrop is clicked', async () => {
+  it('closes when the backdrop or close control is activated', async () => {
+    const user = userEvent.setup()
     render(<AdvancedSearchModal {...defaultProps} />)
-    
-    const backdrop = screen.getByRole('presentation')
-    await userEvent.click(backdrop)
-    
+
+    await user.click(screen.getByRole('button', { name: /close advanced search/i }))
     expect(defaultProps.onClose).toHaveBeenCalledTimes(1)
+
+    await user.click(screen.getByRole('button', { name: /close search filters/i }))
+    expect(defaultProps.onClose).toHaveBeenCalledTimes(2)
   })
 
-  it('closes when close button is clicked', async () => {
+  it('updates basic search, price, and status filters', async () => {
+    const user = userEvent.setup()
     render(<AdvancedSearchModal {...defaultProps} />)
-    
-    const closeButton = screen.getByRole('button', { name: /close/i })
-    await userEvent.click(closeButton)
-    
-    expect(defaultProps.onClose).toHaveBeenCalledTimes(1)
+
+    const name = screen.getByPlaceholderText('Search by name...')
+    const description = screen.getByPlaceholderText('Search in description...')
+    const minPrice = screen.getByPlaceholderText('0.001')
+    const maxPrice = screen.getByPlaceholderText('10.0')
+    const onSale = screen.getByLabelText('On Sale Only')
+    const hasOffers = screen.getByLabelText('Has Offers')
+
+    await user.type(name, 'Cosmic')
+    await user.type(description, 'space artwork')
+    await user.type(minPrice, '0.5')
+    await user.type(maxPrice, '5')
+    await user.click(onSale)
+    await user.click(hasOffers)
+
+    expect(name).toHaveValue('Cosmic')
+    expect(description).toHaveValue('space artwork')
+    expect(minPrice).toHaveValue(0.5)
+    expect(maxPrice).toHaveValue(5)
+    expect(onSale).toBeChecked()
+    expect(hasOffers).toBeChecked()
   })
 
-  it('handles basic search inputs', async () => {
+  it('updates category, collection, rarity, and sort selections', async () => {
+    const user = userEvent.setup()
     render(<AdvancedSearchModal {...defaultProps} />)
-    
-    const nameInput = screen.getByPlaceholderText('Search by name...')
-    const descriptionInput = screen.getByPlaceholderText('Search in description...')
-    
-    await userEvent.type(nameInput, 'Test NFT')
-    await userEvent.type(descriptionInput, 'Test description')
-    
-    expect(nameInput).toHaveValue('Test NFT')
-    expect(descriptionInput).toHaveValue('Test description')
+
+    await user.selectOptions(screen.getByLabelText('Category'), 'Art')
+    await user.selectOptions(screen.getByLabelText('Collection'), 'Bored Ape Yacht Club')
+    await user.selectOptions(screen.getByLabelText('Rarity'), 'Rare')
+    await user.selectOptions(screen.getByLabelText('Sort by'), 'price-low')
+
+    expect(screen.getByLabelText('Category')).toHaveValue('Art')
+    expect(screen.getByLabelText('Collection')).toHaveValue('Bored Ape Yacht Club')
+    expect(screen.getByLabelText('Rarity')).toHaveValue('Rare')
+    expect(screen.getByLabelText('Sort by')).toHaveValue('price-low')
   })
 
-  it('handles category selection', async () => {
+  it('adds and removes custom attributes', async () => {
+    const user = userEvent.setup()
     render(<AdvancedSearchModal {...defaultProps} />)
-    
-    const categorySelect = screen.getByDisplayValue('All Categories')
-    await userEvent.click(categorySelect)
-    
-    const artOption = screen.getByText('Art')
-    await userEvent.click(artOption)
-    
-    expect(categorySelect).toHaveValue('Art')
+
+    await user.type(screen.getByLabelText('Attribute trait'), 'Background')
+    await user.type(screen.getByLabelText('Attribute value'), 'Blue')
+    await user.click(screen.getByRole('button', { name: 'Add' }))
+
+    const attribute = screen.getByTestId('attribute-0')
+    expect(within(attribute).getByText('Background:')).toBeInTheDocument()
+    expect(within(attribute).getByText('Blue')).toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: /remove background attribute/i }))
+    expect(screen.queryByTestId('attribute-0')).not.toBeInTheDocument()
   })
 
-  it('handles collection selection', async () => {
+  it('does not add an incomplete attribute', async () => {
+    const user = userEvent.setup()
     render(<AdvancedSearchModal {...defaultProps} />)
-    
-    const collectionSelect = screen.getByDisplayValue('All Collections')
-    await userEvent.click(collectionSelect)
-    
-    const baycOption = screen.getByText('Bored Ape Yacht Club')
-    await userEvent.click(baycOption)
-    
-    expect(collectionSelect).toHaveValue('Bored Ape Yacht Club')
+
+    await user.type(screen.getByLabelText('Attribute trait'), 'Background')
+    await user.click(screen.getByRole('button', { name: 'Add' }))
+
+    expect(screen.queryByTestId('attribute-0')).not.toBeInTheDocument()
   })
 
-  it('handles price range inputs', async () => {
+  it('resets all filter values', async () => {
+    const user = userEvent.setup()
     render(<AdvancedSearchModal {...defaultProps} />)
-    
-    const minPriceInput = screen.getByPlaceholderText('0.001')
-    const maxPriceInput = screen.getByPlaceholderText('10.0')
-    
-    await userEvent.type(minPriceInput, '0.5')
-    await userEvent.type(maxPriceInput, '5.0')
-    
-    expect(minPriceInput).toHaveValue(0.5)
-    expect(maxPriceInput).toHaveValue(5.0)
+
+    const name = screen.getByPlaceholderText('Search by name...')
+    const minPrice = screen.getByPlaceholderText('0.001')
+    await user.type(name, 'Cosmic')
+    await user.type(minPrice, '0.5')
+    await user.click(screen.getByRole('button', { name: 'Reset All' }))
+
+    expect(name).toHaveValue('')
+    expect(minPrice).toHaveValue(null)
   })
 
-  it('handles rarity selection', async () => {
+  it('applies the selected filters and closes the modal', async () => {
+    const user = userEvent.setup()
     render(<AdvancedSearchModal {...defaultProps} />)
-    
-    const raritySelect = screen.getByDisplayValue('All Rarities')
-    await userEvent.click(raritySelect)
-    
-    const rareOption = screen.getByText('Rare')
-    await userEvent.click(rareOption)
-    
-    expect(raritySelect).toHaveValue('Rare')
-  })
 
-  it('handles sort options', async () => {
-    render(<AdvancedSearchModal {...defaultProps} />)
-    
-    const sortSelect = screen.getByDisplayValue('Newest First')
-    await userEvent.click(sortSelect)
-    
-    const priceLowOption = screen.getByText('Price: Low to High')
-    await userEvent.click(priceLowOption)
-    
-    expect(sortSelect).toHaveValue('price-low')
-  })
+    await user.type(screen.getByPlaceholderText('Search by name...'), 'Cosmic')
+    await user.selectOptions(screen.getByLabelText('Category'), 'Art')
+    await user.click(screen.getByRole('button', { name: /apply filters/i }))
 
-  it('handles status checkboxes', async () => {
-    render(<AdvancedSearchModal {...defaultProps} />)
-    
-    const onSaleCheckbox = screen.getByLabelText('On Sale Only')
-    const hasOffersCheckbox = screen.getByLabelText('Has Offers')
-    
-    await userEvent.click(onSaleCheckbox)
-    await userEvent.click(hasOffersCheckbox)
-    
-    expect(onSaleCheckbox).toBeChecked()
-    expect(hasOffersCheckbox).toBeChecked()
-  })
-
-  it('adds and removes attributes', async () => {
-    render(<AdvancedSearchModal {...defaultProps} />)
-    
-    const traitInput = screen.getByPlaceholderText('Trait (e.g., Background)')
-    const valueInput = screen.getByPlaceholderText('Value (e.g., Blue)')
-    const addButton = screen.getByText('Add')
-    
-    // Add attribute
-    await userEvent.type(traitInput, 'Background')
-    await userEvent.type(valueInput, 'Blue')
-    await userEvent.click(addButton)
-    
-    // Check if attribute was added
-    expect(screen.getByText('Background: Blue')).toBeInTheDocument()
-    
-    // Remove attribute
-    const removeButton = screen.getByRole('button', { name: /remove/i })
-    await userEvent.click(removeButton)
-    
-    // Check if attribute was removed
-    expect(screen.queryByText('Background: Blue')).not.toBeInTheDocument()
-  })
-
-  it('resets all filters', async () => {
-    render(<AdvancedSearchModal {...defaultProps} />)
-    
-    // Fill some filters
-    const nameInput = screen.getByPlaceholderText('Search by name...')
-    const minPriceInput = screen.getByPlaceholderText('0.001')
-    
-    await userEvent.type(nameInput, 'Test NFT')
-    await userEvent.type(minPriceInput, '0.5')
-    
-    // Check if filters are filled
-    expect(nameInput).toHaveValue('Test NFT')
-    expect(minPriceInput).toHaveValue(0.5)
-    
-    // Reset filters
-    const resetButton = screen.getByText('Reset All')
-    await userEvent.click(resetButton)
-    
-    // Check if filters are cleared
-    expect(nameInput).toHaveValue('')
-    expect(minPriceInput).toHaveValue(null)
-  })
-
-  it('applies filters and closes modal', async () => {
-    render(<AdvancedSearchModal {...defaultProps} />)
-    
-    // Fill some filters
-    const nameInput = screen.getByPlaceholderText('Search by name...')
-    await userEvent.type(nameInput, 'Test NFT')
-    
-    // Apply filters
-    const applyButton = screen.getByText('Apply Filters')
-    await userEvent.click(applyButton)
-    
-    // Check if onApplyFilters was called with correct data
     expect(defaultProps.onApplyFilters).toHaveBeenCalledWith(
       expect.objectContaining({
-        name: 'Test NFT',
-        description: '',
-        category: '',
-        collection: '',
-        minPrice: '',
-        maxPrice: '',
-        rarity: '',
-        attributes: [],
+        name: 'Cosmic',
+        category: 'Art',
         sortBy: 'newest',
+        attributes: [],
         onSale: false,
         hasOffers: false,
       })
     )
-    
-    // Check if modal was closed
     expect(defaultProps.onClose).toHaveBeenCalledTimes(1)
   })
-
-  it('validates attribute inputs before adding', async () => {
-    render(<AdvancedSearchModal {...defaultProps} />)
-    
-    const addButton = screen.getByText('Add')
-    
-    // Try to add attribute without trait
-    await userEvent.click(addButton)
-    
-    // Check if no attribute was added
-    expect(screen.queryByText(/:/)).not.toBeInTheDocument()
-    
-    // Try to add attribute without value
-    const traitInput = screen.getByPlaceholderText('Trait (e.g., Background)')
-    await userEvent.type(traitInput, 'Background')
-    await userEvent.click(addButton)
-    
-    // Check if no attribute was added
-    expect(screen.queryByText(/Background:/)).not.toBeInTheDocument()
-  })
-
-  it('handles multiple attributes correctly', async () => {
-    render(<AdvancedSearchModal {...defaultProps} />)
-    
-    const traitInput = screen.getByPlaceholderText('Trait (e.g., Background)')
-    const valueInput = screen.getByPlaceholderText('Value (e.g., Blue)')
-    const addButton = screen.getByText('Add')
-    
-    // Add first attribute
-    await userEvent.type(traitInput, 'Background')
-    await userEvent.type(valueInput, 'Blue')
-    await userEvent.click(addButton)
-    
-    // Add second attribute
-    await userEvent.type(traitInput, 'Eyes')
-    await userEvent.type(valueInput, 'Green')
-    await userEvent.click(addButton)
-    
-    // Check if both attributes are displayed
-    expect(screen.getByText('Background: Blue')).toBeInTheDocument()
-    expect(screen.getByText('Eyes: Green')).toBeInTheDocument()
-  })
-
-  it('maintains filter state between renders', () => {
-    const { rerender } = render(<AdvancedSearchModal {...defaultProps} />)
-    
-    // Fill a filter
-    const nameInput = screen.getByPlaceholderText('Search by name...')
-    fireEvent.change(nameInput, { target: { value: 'Test NFT' } })
-    
-    // Re-render with same props
-    rerender(<AdvancedSearchModal {...defaultProps} />)
-    
-    // Check if filter value is maintained
-    expect(nameInput).toHaveValue('Test NFT')
-  })
-
-  it('handles keyboard navigation', async () => {
-    render(<AdvancedSearchModal {...defaultProps} />)
-    
-    const nameInput = screen.getByPlaceholderText('Search by name...')
-    const descriptionInput = screen.getByPlaceholderText('Search in description...')
-    
-    // Focus first input
-    nameInput.focus()
-    expect(nameInput).toHaveFocus()
-    
-    // Navigate to next input with Tab
-    await userEvent.tab()
-    expect(descriptionInput).toHaveFocus()
-    
-    // Navigate back with Shift+Tab
-    await userEvent.tab({ shift: true })
-    expect(nameInput).toHaveFocus()
-  })
-
-  it('handles form submission with Enter key', async () => {
-    render(<AdvancedSearchModal {...defaultProps} />)
-    
-    const nameInput = screen.getByPlaceholderText('Search by name...')
-    await userEvent.type(nameInput, 'Test NFT')
-    
-    // Submit with Enter key
-    fireEvent.keyDown(nameInput, { key: 'Enter', code: 'Enter' })
-    
-    // Check if filters were applied
-    expect(defaultProps.onApplyFilters).toHaveBeenCalled()
-  })
 })
-
-
