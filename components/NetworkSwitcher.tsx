@@ -195,7 +195,7 @@ export default function NetworkSwitcher() {
           <ol className="list-decimal list-inside space-y-1 text-sm text-gray-700">
             <li>Open MetaMask</li>
             <li>Click on the network dropdown (top of the extension)</li>
-            <li>Click "Add Network"</li>
+            <li>Click &quot;Add Network&quot;</li>
             <li>Fill in the following details:</li>
             <ul className="list-disc list-inside ml-4 space-y-1">
               <li><strong>Network Name:</strong> Polygon Amoy Testnet</li>
@@ -204,7 +204,7 @@ export default function NetworkSwitcher() {
               <li><strong>Currency Symbol:</strong> MATIC</li>
               <li><strong>Block Explorer URL:</strong> https://amoy.polygonscan.com</li>
             </ul>
-            <li>Click "Save"</li>
+            <li>Click &quot;Save&quot;</li>
           </ol>
 
           <div className="mt-4">
