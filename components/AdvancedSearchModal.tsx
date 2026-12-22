@@ -108,7 +108,16 @@ export default function AdvancedSearchModal({
       {isOpen && (
         <div className="fixed inset-0 z-50 overflow-y-auto">
           {/* Backdrop */}
-          <div className="fixed inset-0 bg-black/50 backdrop-blur-sm" onClick={onClose} />
+          <div
+            className="fixed inset-0 bg-black/50 backdrop-blur-sm"
+            role="button"
+            tabIndex={0}
+            aria-label="Close advanced search"
+            onClick={onClose}
+            onKeyDown={(event) => {
+              if (event.key === 'Enter' || event.key === ' ') onClose()
+            }}
+          />
           
           {/* Modal */}
           <div className="flex min-h-full items-center justify-center p-4">
@@ -246,7 +255,7 @@ export default function AdvancedSearchModal({
                       {/* Current attributes */}
                       <div className="space-y-2">
                         {filters.attributes.map((attr, index) => (
-                          <div key={index} className="flex items-center justify-between bg-gray-50 dark:bg-gray-700 p-3 rounded-lg">
+                          <div key={index} data-testid={`attribute-${index}`} className="flex items-center justify-between bg-gray-50 dark:bg-gray-700 p-3 rounded-lg">
                             <span className="text-sm text-gray-700 dark:text-gray-300">
                               <strong>{attr.trait}:</strong> {attr.value}
                             </span>
