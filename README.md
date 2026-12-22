@@ -4,6 +4,8 @@ A portfolio prototype exploring NFT marketplace interfaces, wallet connectivity,
 
 ## Product Areas
 
+The items below describe areas represented in the repository. They are not a guarantee that every flow is complete, audited, or suitable for production use. Check the implementation and run the relevant tests before relying on a feature.
+
 ### 🎯 **Core Features**
 - **NFT Minting** - Create custom NFTs with IPFS metadata
 - **Marketplace** - Buy/sell NFTs with real-time pricing
@@ -76,11 +78,9 @@ A portfolio prototype exploring NFT marketplace interfaces, wallet connectivity,
 - **Explorer**: https://polygonscan.com
 - **Currency**: MATIC
 
-### **Ethereum Mainnet** (Coming Soon)
-- **RPC URL**: https://mainnet.infura.io/v3/YOUR_KEY
-- **Chain ID**: 1
-- **Explorer**: https://etherscan.io
-- **Currency**: ETH
+### **Ethereum Mainnet**
+
+Not configured by the current deployment scripts. The sample RPC URL and chain settings are not a deployment guarantee.
 
 ## 🚀 **QUICK START**
 
@@ -119,7 +119,7 @@ npx prisma db seed
 ### **5. Smart Contracts**
 ```bash
 npm run compile
-npm run deploy:local  # Local network
+npm run deploy-local  # Local network
 npm run deploy        # Polygon Amoy
 ```
 
@@ -221,10 +221,9 @@ npx prisma migrate deploy
 # No production seed script is defined in the root package.json.
 ```
 
-### **Smart Contracts (Mainnet)**
-```bash
-npm run deploy:mainnet
-```
+### **Mainnet deployment**
+
+No mainnet deployment script is defined in the current `package.json`. Do not deploy these experimental contracts to mainnet without a separate security review, validated deployment configuration, and a tested release process.
 
 ## 📱 **MOBILE APP**
 
