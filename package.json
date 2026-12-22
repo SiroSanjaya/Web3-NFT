@@ -9,9 +9,9 @@
     "start": "next start",
     "lint": "next lint",
     "compile": "hardhat compile",
-    "test": "jest",
-    "test:watch": "jest --watch",
-    "test:coverage": "jest --coverage",
+    "test": "jest --config jest.config.js",
+    "test:watch": "jest --config jest.config.js --watch",
+    "test:coverage": "jest --config jest.config.js --coverage",
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui",
     "deploy": "hardhat run scripts/deploy.js --network polygon-amoy",
@@ -112,11 +112,5 @@
   "engines": {
     "node": ">=18.19.0",
     "npm": ">=9.0.0"
-  },
-  "jest": {
-    "setupFilesAfterEnv": [
-      "<rootDir>/jest.setup.ts"
-    ],
-    "testEnvironment": "jsdom"
   }
 }
