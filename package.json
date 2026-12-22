@@ -1,7 +1,7 @@
 {
   "name": "nft-marketplace-staking",
   "version": "1.0.0",
-  "description": "Modern NFT Marketplace with Staking Features",
+  "description": "Experimental NFT marketplace prototype with wallet, staking, and smart-contract workflows",
   "main": "index.js",
   "scripts": {
     "dev": "next dev",
@@ -107,7 +107,7 @@
     "react",
     "nextjs"
   ],
-  "author": "Your Name",
+  "author": "Siro Sanjaya",
   "license": "MIT",
   "engines": {
     "node": ">=18.19.0",
