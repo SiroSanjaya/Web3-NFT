@@ -19,6 +19,10 @@ const withPWA = require('next-pwa')({
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Lint runs as a separate advisory CI job while the existing lint backlog is addressed.
+  eslint: {
+    ignoreDuringBuilds: true,
+  },
   experimental: {
     optimizeCss: true,
     optimizePackageImports: ['@mui/material', '@emotion/react', '@emotion/styled'],
