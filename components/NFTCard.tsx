@@ -21,8 +21,6 @@ import {
 } from '@heroicons/react/24/outline'
 import { HeartIcon as HeartIconSolid, StarIcon as StarIconSolid } from '@heroicons/react/24/solid'
 import { NFTMarketplaceABI } from '@/utils/contracts'
-// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// @ts-ignore - JSON import is allowed via tsconfig resolveJsonModule
 import deploymentLocal from '../deployment-localhost.json'
 import { useEffect } from 'react'
 import { fetchPrices, toUsd } from '@/utils/coingecko'
