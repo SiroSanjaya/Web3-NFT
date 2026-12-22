@@ -322,6 +322,7 @@ export default function AdvancedSearchModal({
                       </h3>
                       <select
                         id="search-rarity"
+                        aria-label="Rarity"
                         value={filters.rarity}
                         onChange={(e) => setFilters(prev => ({ ...prev, rarity: e.target.value }))}
                         className="input-field"
