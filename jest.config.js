@@ -13,6 +13,7 @@ const customJestConfig = {
     '<rootDir>/.next/',
     '<rootDir>/node_modules/',
     '<rootDir>/tests/e2e/',
+    '<rootDir>/scripts/test.js',
   ],
   moduleNameMapper: {
     '^@/(.*)$': '<rootDir>/$1',
