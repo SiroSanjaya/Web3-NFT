@@ -1,8 +1,8 @@
 # 🚀 NexusVerse - Next-Gen NFT Marketplace & Staking Platform
 
-**Production-Ready Web3 NFT Marketplace** with advanced staking features for your portfolio! Now with **enterprise-grade features** to compete with OpenSea, Rarible, and other major platforms.
+A portfolio prototype exploring NFT marketplace interfaces, wallet connectivity, staking-oriented workflows, and smart-contract tooling. It is not an audited marketplace or a production financial service. Feature maturity varies; verify implementation and configuration before deployment.
 
-## ✨ **MAIN FEATURES (Production Ready)**
+## Product Areas
 
 ### 🎯 **Core Features**
 - **NFT Minting** - Create custom NFTs with IPFS metadata
@@ -20,15 +20,15 @@
 - **Analytics Dashboard** - Market insights and performance metrics
 - **PWA Support** - Installable app with offline capability
 
-### 🛡️ **Enterprise Features**
-- **Comprehensive Testing** - Jest + Playwright + 80% coverage
+### Quality and security tooling
+- **Test tooling** — Jest and Playwright are configured; coverage must be measured from a current test run.
 - **Security First** - Rate limiting, validation, audit logging
 - **Performance Optimized** - Image optimization, code splitting, caching
 - **Monitoring & Logging** - Winston logging + error tracking
 - **CI/CD Pipeline** - GitHub Actions + automated deployment
 - **Database Integration** - PostgreSQL + Prisma ORM
 
-## 🛠️ **TECH STACK (Production Grade)**
+## Technology Stack
 
 ### **Frontend**
 - **Next.js 14** - React framework with App Router
@@ -60,9 +60,7 @@
 ### **DevOps & Deployment**
 - **Docker** - Containerization
 - **GitHub Actions** - CI/CD automation
-- **Kubernetes** - Container orchestration
 - **Vercel** - Frontend deployment
-- **AWS/GCP** - Backend infrastructure
 
 ## 🌐 **NETWORK SUPPORT**
 
@@ -72,7 +70,7 @@
 - **Explorer**: https://amoy.polygonscan.com
 - **Currency**: MATIC
 
-### **Polygon Mainnet** (Production)
+### **Polygon Mainnet** (configuration reference; review contracts before deployment)
 - **RPC URL**: https://polygon-rpc.com
 - **Chain ID**: 137
 - **Explorer**: https://polygonscan.com
@@ -99,8 +97,8 @@ npm --version
 
 ### **2. Clone & Install**
 ```bash
-git clone https://github.com/yourusername/nexusverse.git
-cd nexusverse
+git clone https://github.com/SiroSanjaya/Web3-NFT.git
+cd Web3-NFT
 npm install
 ```
 
@@ -127,15 +125,10 @@ npm run deploy        # Polygon Amoy
 
 ### **6. Start Development**
 ```bash
-# Terminal 1: Frontend
 npm run dev
-
-# Terminal 2: Backend
-npm run server:dev
-
-# Terminal 3: Database
-docker-compose up -d
 ```
+
+This starts the Next.js application. The root `package.json` does not currently define a `server:dev` or database-container script; configure any external services separately and verify the required integration before using dependent features.
 
 ## 📊 **TESTING & QUALITY**
 
@@ -222,8 +215,10 @@ docker run -p 5000:5000 nexusverse-backend
 # Run migrations
 npx prisma migrate deploy
 
-# Seed production data
-npm run seed:production
+# Apply schema migrations only after verifying the target database
+npx prisma migrate deploy
+
+# No production seed script is defined in the root package.json.
 ```
 
 ### **Smart Contracts (Mainnet)**
@@ -305,21 +300,19 @@ git push origin main --tags
 
 ## 📄 **LICENSE**
 
-MIT License - see [LICENSE](LICENSE) file for details
+No `LICENSE` file is currently present. Add a license only after choosing the terms under which this code may be reused.
 
 ## 🆘 **SUPPORT**
 
 ### **Community**
-- **Discord**: [Join our server](https://discord.gg/nexusverse)
-- **Twitter**: [@NexusVerse](https://twitter.com/NexusVerse)
-- **Documentation**: [docs.nexusverse.app](https://docs.nexusverse.app)
+- **Project documentation**: see the guides linked in this repository.
 
 ### **Professional Support**
-- **Email**: support@nexusverse.app
-- **Enterprise**: enterprise@nexusverse.app
-- **Bug Reports**: [GitHub Issues](https://github.com/yourusername/nexusverse/issues)
+- **Bug reports and project questions**: [GitHub Issues](https://github.com/SiroSanjaya/Web3-NFT/issues)
 
-## 🏆 **ROADMAP**
+## Historical Roadmap
+
+> The items below were drafted in 2024 and are retained as historical project context, not as current delivery commitments.
 
 ### **Q1 2024**
 - [x] Core marketplace functionality
