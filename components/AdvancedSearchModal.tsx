@@ -136,6 +136,8 @@ export default function AdvancedSearchModal({
                   </h2>
                 </div>
                 <button
+                  type="button"
+                  aria-label="Close search filters"
                   onClick={onClose}
                   className="p-2 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors"
                 >
@@ -189,10 +191,11 @@ export default function AdvancedSearchModal({
                       </h3>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                          <label htmlFor="search-category" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                             Category
                           </label>
                           <select
+                            id="search-category"
                             value={filters.category}
                             onChange={(e) => setFilters(prev => ({ ...prev, category: e.target.value }))}
                             className="input-field"
@@ -205,10 +208,11 @@ export default function AdvancedSearchModal({
                         </div>
                         
                         <div>
-                          <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                          <label htmlFor="search-collection" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                             Collection
                           </label>
                           <select
+                            id="search-collection"
                             value={filters.collection}
                             onChange={(e) => setFilters(prev => ({ ...prev, collection: e.target.value }))}
                             className="input-field"
@@ -232,6 +236,7 @@ export default function AdvancedSearchModal({
                       <div className="flex space-x-2 mb-4">
                         <input
                           type="text"
+                          aria-label="Attribute trait"
                           value={newAttribute.trait}
                           onChange={(e) => setNewAttribute(prev => ({ ...prev, trait: e.target.value }))}
                           placeholder="Trait (e.g., Background)"
@@ -239,12 +244,14 @@ export default function AdvancedSearchModal({
                         />
                         <input
                           type="text"
+                          aria-label="Attribute value"
                           value={newAttribute.value}
                           onChange={(e) => setNewAttribute(prev => ({ ...prev, value: e.target.value }))}
                           placeholder="Value (e.g., Blue)"
                           className="input-field flex-1"
                         />
                         <button
+                          type="button"
                           onClick={handleAddAttribute}
                           className="btn-primary whitespace-nowrap"
                         >
@@ -314,6 +321,7 @@ export default function AdvancedSearchModal({
                         Rarity
                       </h3>
                       <select
+                        id="search-rarity"
                         value={filters.rarity}
                         onChange={(e) => setFilters(prev => ({ ...prev, rarity: e.target.value }))}
                         className="input-field"
@@ -331,6 +339,8 @@ export default function AdvancedSearchModal({
                         Sort By
                       </h3>
                       <select
+                        id="search-sort"
+                        aria-label="Sort by"
                         value={filters.sortBy}
                         onChange={(e) => setFilters(prev => ({ ...prev, sortBy: e.target.value }))}
                         className="input-field"
@@ -381,6 +391,7 @@ export default function AdvancedSearchModal({
               {/* Footer */}
               <div className="flex items-center justify-between p-6 border-t border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900">
                 <button
+                  type="button"
                   onClick={handleReset}
                   className="btn-outline"
                 >
@@ -389,12 +400,14 @@ export default function AdvancedSearchModal({
                 
                 <div className="flex space-x-3">
                   <button
+                    type="button"
                     onClick={onClose}
                     className="btn-secondary"
                   >
                     Cancel
                   </button>
                   <button
+                    type="button"
                     onClick={handleApply}
                     className="btn-primary flex items-center"
                   >
